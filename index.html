@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Dia da Mulher</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ffe6f0, #fff0f5);
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+    }
+
+    .card {
+        width: 90%;
+        max-width: 500px;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        overflow: hidden;
+        text-align: center;
+        animation: fadeIn 1.5s ease forwards;
+        transform: scale(0.8);
+        opacity: 0;
+        position: relative;
+        z-index: 10;
+    }
+
+    @keyframes fadeIn {
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    .image-container {
+        height: 250px;
+        overflow: hidden;
+    }
+
+    .image-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        animation: zoom 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes zoom {
+        from { transform: scale(1); }
+        to { transform: scale(1.1); }
+    }
+
+    .content {
+        padding: 30px 20px;
+    }
+
+    .date {
+        font-size: 12px;
+        letter-spacing: 4px;
+        color: #888;
+        margin-bottom: 15px;
+    }
+
+    h1 {
+        font-size: 30px;
+        margin: 10px 0 20px;
+        background: linear-gradient(90deg, #e91e63, #ff4da6);
+        -webkit-text-fill-color: transparent;
+    }
+
+    .message {
+        font-style: italic;
+        color: #555;
+        line-height: 1.6;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: reveal 2s ease forwards 1s;
+    }
+
+    @keyframes reveal {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .footer {
+        margin-top: 20px;
+        font-size: 12px;
+        letter-spacing: 2px;
+        color: #999;
+        animation: pulse 3s infinite;
+    }
+
+    @keyframes pulse {
+        0%,100% { opacity: 0.6; }
+        50% { opacity: 1; }
+    }
+
+    /* Corações animados */
+    .heart {
+        position: absolute;
+        bottom: -20px;
+        color: #ff4d88;
+        font-size: 20px;
+        animation: floatUp linear forwards;
+    }
+
+    @keyframes floatUp {
+        0% {
+            transform: translateY(0) scale(0.5);
+            opacity: 0;
+        }
+        20% { opacity: 1; }
+        100% {
+            transform: translateY(-100vh) scale(1.2);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <div class="image-container">
+        <img src="://imageshttps.unsplash.com/photo-1525310072745-f49212b5ac6d" alt="Flores delicadas">
+    </div>
+
+    <div class="content">
+        <div class="date">8 DE MARÇO</div>
+        <h1>Feliz Dia da Mulher</h1>
+
+        <div class="message">
+            "Que sua força inspire, <br>
+            que sua luz ilumine, <br>
+            e que seu amor transforme o mundo."
+        </div>
+
+        <div class="footer">
+            ✿ Com carinho e admiração ✿
+        </div>
+    </div>
+</div>
+
+<script>
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "♥";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+        heart.style.fontSize = (15 + Math.random() * 25) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 7000);
+    }
+
+    setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
